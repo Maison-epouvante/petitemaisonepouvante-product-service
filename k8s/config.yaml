@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secret
+  namespace: maison-epouvante
+type: Opaque
+stringData:
+  POSTGRES_DB: maison_epouvante
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres_prod_2026
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-config
+  namespace: maison-epouvante
+data:
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-service:5432/maison_epouvante"
+  SPRING_DATASOURCE_USERNAME: "postgres"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+  SPRING_JPA_SHOW_SQL: "false"
